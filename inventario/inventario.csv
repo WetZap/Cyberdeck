@@ -1,0 +1,22 @@
+id,categoria,componente,modelo,cantidad,estado,verificado,caso_uso,ubicacion,precio_eur,enlace,notas
+CD-001,computo,SBC principal,Orange Pi 5 Pro RK3588S 4GB,1,instalado,no,todos,caja,,,"RAM 4 GB confirmada (nov 2026)"
+CD-002,almacenamiento,SSD NVMe,M.2 2280 M-key 2TB (PCIe 2.0 x1 en la placa),1,instalado,no,todos,caja,,,"Verificado con f3probe; raíz aún en microSD (F1)"
+CD-003,almacenamiento,microSD arranque,¿SanDisk Extreme 64GB A2?,1,por_verificar,no,todos,,,,"Confirmar modelo real; A2 recomendado"
+CD-004,energia,Power bank,JUOVI 20000 mAh 45 W,1,instalado,no,CU6,caja,,,"Comprobar PDOs disponibles (¿12 V?) en F2"
+CD-005,energia,Conversor PD a 5V,Geekworm Pi5-5V5APD,1,instalado,no,CU6,caja,,,"Interruptor vía pin EN (ADR-003)"
+CD-006,energia,Pulsador de panel,,1,por_verificar,no,CU6,,,,"¿Enclavable o momentáneo? ¿LED de cuántos V? ¿Corriente de contactos?"
+CD-007,pantalla,Pantalla,Elecrow SH080 8in 1280x800,1,por_verificar,no,todos,,,,
+CD-008,refrigeracion,Ventilador + disipador,Ventilador 5V 30x30x7.5 mm + bloque de cobre,1,instalado,no,todos,caja,,,"Funciona; falta anclaje definitivo (F7)"
+CD-009,computo,RTC,Pila CR1220 + portapilas + pigtail JST-GH 1.25 2 pines,1,por_verificar,no,todos,,,,"Requiere soldar"
+CD-010,conectividad,Hub USB autoalimentado,Upstream USB-A,1,por_verificar,no,todos,,,,
+CD-011,herramienta,Cable MaskROM,,1,en_mano,no,,,,,"Recuperación de la placa"
+CD-012,rf,Receptor SDR,RTL-SDR RTL2832U,1,en_mano,no,CU3,,,,"rtl_test correcto (sep 2026)"
+CD-013,wifi,Adaptador WiFi monitor mode,MT7612U / RTL8812AU / AR9271,1,por_comprar,no,CU1,,,,"AP6256 integrado no sirve; elegir en F4"
+CD-014,carcasa,Caja de herramientas metálica,,1,en_mano,no,CU6,,,,"Metal: ojo con apantallar las antenas"
+CD-015,rfid,Lector NFC 13.56 MHz,PN532,1,por_verificar,no,CU4,,,,"Del pedido Oopbuy; ¿llegó?"
+CD-016,rfid,Lector/copiador RFID 125 kHz,,1,por_verificar,no,CU4,,,,"Del pedido Oopbuy"
+CD-017,rfid,Lector RFID 13.56 MHz,RC522,1,en_mano,no,CU4,,,,"No comunicaba (VersionReg=0x00); ¿descartar en favor del PN532?"
+CD-018,rf,Transceptor 2.4 GHz,NRF24L01,4,por_verificar,no,,,,,"Decidir uso en F5 o descartar"
+CD-019,rf,Receptores 433/315 MHz,,1,por_verificar,no,CU3,,,,"Puede que sobren con el RTL-SDR + rtl_433"
+CD-020,herramienta,Analizador lógico,,1,por_verificar,no,,,,,"Útil para depurar UART/SPI/I2C"
+CD-021,pantalla,OLED de estado,SSD1306,1,por_verificar,no,,,,,"Idea aparcada: panel de estado"

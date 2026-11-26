@@ -1,0 +1,30 @@
+# Secretos
+*.key
+*.pem
+id_*
+*.psk
+wpa_supplicant*.conf
+*.nmconnection
+.env
+
+# Capturas y datos de pentest (pueden contener datos de terceros)
+*.pcap
+*.pcapng
+*.cap
+*.hc22000
+*.22000
+captures/
+loot/
+
+# Datos pesados
+*.zim
+*.pmtiles
+*.img
+*.img.xz
+*.iq
+*.wav
+
+# Varios
+*.log
+.DS_Store
+.claude/settings.local.json
