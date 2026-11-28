@@ -40,10 +40,13 @@ microSD (SanDisk Extreme Go 64 GB)   NVMe (2 TB)
 
 El NVMe no se puede conectar al ThinkPad, así que se usa el sistema antiguo de la microSD como instalador:
 
-1. Arrancar el deck con la microSD antigua.
-2. Copiar la imagen al deck: `scp imagenes/BredOS-…img.xz deck:/tmp/`
+1. Arrancar el deck con la microSD antigua, **alimentado con el cargador de pared**. El power bank se apaga solo por bajo consumo, y cortar la corriente a mitad de `dd` deja el NVMe a medias.
+2. Copiar la imagen al home del deck, que está en la microSD con 53 G libres. No a `/tmp`, que va en RAM, ni a `/data`, que se va a borrar: `scp imagenes/BredOS-…img.xz deck:`
 3. Comprobar el SHA256 **en el deck**.
-4. ⚠️ `xzcat … | sudo dd of=/dev/nvme0n1 bs=4M status=progress conv=fsync`. Borra `/data` y la partición de 250 G.
+4. Comentar en el `fstab` de la microSD las entradas `/data` y `/home` (ext4) del NVMe. Si no, al arrancar otra vez el sistema antiguo no las encontraría y entraría en emergency mode.
+5. `sudo umount /data`
+6. ⚠️ `xzcat … | sudo dd of=/dev/nvme0n1 bs=4M status=progress conv=fsync`. Borra `/data` y la partición de 250 G.
+7. Comprobar con `lsblk -f` que el NVMe tiene las particiones de la imagen y que su UUID **no coincide** con el de la microSD (`ee5e96cb-…`).
 
 ### 2. Dejar la microSD solo con el bootloader ⚠️
 

@@ -2,7 +2,7 @@
 
 ## En una frase
 
-Un equipo portátil, casero y autónomo con batería para practicar **pentest**, **SDR** y **ciberseguridad** en general, que además lleva una **biblioteca de conocimiento offline** sin depender de internet ni de IA.
+Un equipo portátil, casero y autónomo con batería para practicar **pentest**, **SDR** y **ciberseguridad** en general, que además lleva una **biblioteca de conocimiento offline** sin depender de internet ni de IA y sirve de **centro de desarrollo para ESP32**, con los que se montarán proyectos junto al deck.
 
 ## Casos de uso (lo que tiene que poder hacer)
 
@@ -14,6 +14,7 @@ Un equipo portátil, casero y autónomo con batería para practicar **pentest**,
 | CU4 | Leer, analizar y clonar tarjetas RFID/NFC propias | PN532 con libnfc leyendo una MIFARE Classic propia; lectura de 125 kHz |
 | CU5 | Consultar conocimiento offline desde el deck **y desde el móvil** por el hotspot del deck | Wikipedia en español, mapas de España, CyberChef y notas accesibles sin conexión |
 | CU6 | Funcionar a batería y aguantar transporte | Autonomía medida ≥ 2 h en uso típico; arranca bien 5 veces seguidas tras moverlo |
+| CU7 | Centro de desarrollo para ESP32: compilar, flashear y depurar por USB-serie, también sin internet | Con la WiFi del deck desactivada, un firmware de prueba se compila y se flashea en un ESP32 y un ESP32-S3, y su salida se ve en el monitor serie |
 
 ## Requisitos no funcionales
 
@@ -26,12 +27,12 @@ Un equipo portátil, casero y autónomo con batería para practicar **pentest**,
 
 - No es host de IA local ni del asistente Jarvis: con 4 GB de RAM y alimentación por batería no tiene sentido.
 - No es un servidor encendido 24/7.
-- No es un dispositivo de mano tipo Flipper. Si apetece, será otro proyecto con un ESP32.
+- No es un dispositivo de mano tipo Flipper. Los proyectos con ESP32 se **desarrollan** desde el deck (CU7), pero son proyectos aparte, con su propio repo.
 - No transmite RF fuera de lo legal: nada de emitir en la banda de FM comercial ni de interferir.
 
 ## Definición de "terminado" (v1.0)
 
-Los seis casos de uso pasan su prueba **con la caja cerrada y a batería**, y el README tiene fotos y el diagrama de conexiones.
+Los siete casos de uso pasan su prueba **con la caja cerrada y a batería**, y el README tiene fotos y el diagrama de conexiones.
 
 ## Marco legal (España, resumen práctico)
 

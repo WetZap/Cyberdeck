@@ -1,6 +1,6 @@
 # Cyberdeck WetZap
 
-Cyberdeck casero y portátil dentro de una caja de herramientas de plástico, para **pentest**, **SDR** y **conocimiento offline**.
+Cyberdeck casero y portátil dentro de una caja de herramientas de plástico, para **pentest**, **SDR**, **conocimiento offline** y **desarrollo con ESP32**.
 
 > Estado: en construcción. Fase actual en [ROADMAP.md](ROADMAP.md).
 

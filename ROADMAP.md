@@ -1,6 +1,6 @@
 # Roadmap
 
-**Fase activa: F0**
+**Fase activa: F1**
 
 Cada fase tiene criterios de "hecho" que se pueden comprobar. Una fase solo se cierra cuando todos están marcados y la comprobación está anotada en la bitácora.
 
@@ -12,7 +12,7 @@ Cada fase tiene criterios de "hecho" que se pueden comprobar. Una fase solo se c
 - [x] Inventario físico: todas las filas de `inventario/inventario.csv` con `verificado=si` o eliminadas (2026-11-28: lo que existe está verificado; el resto queda `por_comprar` para F5 o `descartado`)
 - [x] Revisar el Proyecto de Claude antiguo y pasar aquí cualquier avance posterior a septiembre de 2026 → reconstruido desde el historial de bash del deck (bitácora del 2026-11-28; la última actividad es del 8 ago)
 - [x] `scripts/estado-deck.sh` ejecutado en el deck y la salida pegada en la bitácora (`bitacora/estado-2026-11-28.txt`)
-- [ ] Revisar y ajustar `docs/objetivo.md`
+- [x] Revisar y ajustar `docs/objetivo.md` (2026-11-28: caja de plástico y CU7, desarrollo con ESP32)
 
 **Hecho cuando**: el inventario está verificado y el estado del deck está medido, no recordado.
 
@@ -53,13 +53,17 @@ Estado medido (2026-11-28): la raíz está en la microSD, el `fstab` está roto 
 
 **Hecho cuando**: `aireplay-ng --test` sale bien y el handshake de mi propia red queda capturado.
 
-## F5 — Toolkit de ciber y RFID/NFC (CU4)
+## F5 — Toolkit de ciber, RFID/NFC y ESP32 (CU4, CU7)
 
 - [ ] Lista de herramientas de BlackArch que se instalan (selectiva, no el grupo entero) → `docs/toolkit.md`
 - [ ] PN532 por USB-UART con libnfc y mfoc/mfcuk
-- [ ] Decidir el uso de los módulos sobrantes (NRF24L01, receptores de 433, analizador lógico): integrarlos o descartarlos
+- [x] Decidir el uso de los módulos sobrantes (NRF24L01, receptores de 433, analizador lógico): descartados el 2026-11-28
+- [ ] Comprar el PN532 (CD-015) y el lector de 125 kHz (CD-016), con producto concreto y precio
+- [ ] Añadir al inventario los ESP32 y ESP32-S3 que hay
+- [ ] Drivers USB-serie en el kernel (`cp210x`, `ch341`, `cdc_acm`) y el usuario en el grupo `uucp`
+- [ ] Toolchain de ESP32 (PlatformIO o ESP-IDF/arduino-cli; elegir → ADR) con los paquetes y librerías **precargados para usarla sin internet**
 
-**Hecho cuando**: la MIFARE propia queda leída y volcada y el toolkit está documentado.
+**Hecho cuando**: la MIFARE propia queda leída y volcada, el toolkit está documentado y un ESP32 se flashea desde el deck sin internet.
 
 ## F6 — Conocimiento offline sin IA (CU5)
 
@@ -91,4 +95,4 @@ Project N.O.M.A.D. está pensado para Debian/Ubuntu y gestiona sus servicios con
 
 - Dispositivo de mano tipo Flipper con un ESP32
 - Pantalla OLED en el panel con el estado (IP, batería, temperatura)
-- Otros usos de los ESP32 y del ESP32-S3 dentro del deck
+- Integrar un ESP32 o un ESP32-S3 *dentro* del deck como periférico (desarrollar para ellos ya es el CU7)

@@ -9,6 +9,7 @@ Cyberdeck casero y portátil dentro de una caja de herramientas de plástico, pa
 1. **Pentest** (WiFi, red, RFID/NFC) sobre equipos y redes propios o autorizados.
 2. **SDR** (recepción: FM, ADS-B, 433 MHz, análisis de espectro).
 3. **Conocimiento offline sin IA** al estilo Project N.O.M.A.D.: Wikipedia, mapas, CyberChef y notas, servidos en local.
+4. **Centro de desarrollo para ESP32**: compilar, flashear y depurar por serie, también sin internet (CU7). Los proyectos con ESP32 van en repos aparte.
 
 Objetivo y alcance completos: `docs/objetivo.md`. **Si una tarea no encaja en ese documento, avisa antes de hacerla.**
 
