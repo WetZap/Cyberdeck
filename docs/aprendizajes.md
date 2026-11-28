@@ -15,16 +15,28 @@ Problemas que ya costaron tiempo. Antes de tocar el arranque, el flasheo o los p
 - **Síntoma**: al meter la placa en la caja, systemd entraba en emergency mode porque no encontraba la partición del NVMe por UUID.
 - **Causa probable**: tornillo de retención del M.2 flojo o conector PCIe que perdía contacto por la flexión de la placa.
 - **Arreglo**: añadir `nofail,x-systemd.device-timeout=10s` a la entrada `/data` de `fstab` y poner el campo de fsck a `0`.
+- **Comprobado el 2026-11-28**: ese arreglo **no estaba aplicado**. La entrada `/data` seguía sin `nofail`. Tras cada cambio en `fstab`, verifícalo con `findmnt --verify` y reiniciando.
 - **Pendiente**: el arreglo de fondo es mecánico (F7). `nofail` no sirve cuando la raíz está en el NVMe (F1), así que antes de migrar hay que asegurar la fijación del NVMe.
+
+## fstab
+
+- **Entradas duplicadas para el mismo punto de montaje**: systemd monta la primera e ignora el resto **sin dar error**. En julio, `/home` quedó en la microSD aunque ya se había copiado al NVMe. Comprueba siempre con `findmnt /home` (o el punto que sea) que el origen es el esperado.
+- Usa `findmnt --verify` antes de reiniciar tras editar `fstab`.
 
 ## Paquetes y herramientas
 
 - Mirror aarch64 de BlackArch incompleto: comprueba con `pacman -Sl blackarch | wc -l` y `pacman -Si <paquete>`, y compila si no está.
 - SDR++ desde el mirror de BlackArch fallaba (mirror `ftp.halifax.rwth-aachen.de` con timeout en aarch64), así que se compila desde GitHub.
-- Al compilar SDR++, `libairspy` falta: se resuelve desactivando las fuentes que no se usan con `-DOPT_BUILD_*_SOURCE=OFF`. `rtaudio` se instala con `sudo pacman -S rtaudio`. Pendiente añadir `-DOPT_BUILD_AUDIO_SOURCE=OFF`.
+- Al compilar SDR++, `libairspy` falta: se resuelve desactivando las fuentes que no se usan con `-DOPT_BUILD_*_SOURCE=OFF`. `rtaudio` se instala con `sudo pacman -S rtaudio`. Comando que funcionó el 8 de agosto de 2026 (en una línea, sin `\`):
+  ```
+  cmake .. -DOPT_BUILD_AIRSPY_SOURCE=OFF -DOPT_BUILD_AIRSPYHF_SOURCE=OFF -DOPT_BUILD_BLADERF_SOURCE=OFF -DOPT_BUILD_HACKRF_SOURCE=OFF -DOPT_BUILD_LIMESDR_SOURCE=OFF -DOPT_BUILD_PLUTOSDR_SOURCE=OFF -DOPT_BUILD_SDRPLAY_SOURCE=OFF -DOPT_BUILD_AUDIO_SOURCE=OFF -DOPT_BUILD_RTL_SDR_SOURCE=ON -DOPT_BUILD_RTL_TCP_SOURCE=ON -DOPT_BUILD_SOAPY_SOURCE=ON -DOPT_BUILD_AUDIO_SINK=ON
+  ```
+  Alternativa sin compilar: el paquete `sdrpp` de BlackArch (nightly), visto en el repo en noviembre de 2026.
 - Pega `make` y `make install` como **comandos separados**: un error de pegado los juntó en uno malformado.
 - `uaccess` de udev no aplica por SSH: para el RTL-SDR hace falta una regla de grupo (`plugdev` o similar).
 - `sudo -v` antes de pipelines largos: el PAM con huella bloquea en silencio a mitad.
+- **No escribas contraseñas en el prompt.** Si `sudo` no la pide y la escribes igualmente, acaba en `.bash_history` en texto plano. Ya pasó una vez en el deck.
+- No muevas los datos de un paquete a `/data` con un symlink (se hizo con `/usr/share/seclists`): `/usr` pasa a depender del NVMe y `pacman` se queja al actualizar. Mejor clonar las wordlists directamente en `/data`.
 
 ## WiFi
 

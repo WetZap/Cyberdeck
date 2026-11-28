@@ -1,0 +1,11 @@
+hostname: cyberdeck
+System Locale: LANG=es_ES.UTF-8
+VC Keymap: es
+X11 Layout: es
+X11 Model: pc105
+Timezone=Europe/Madrid
+DE: Cinnamon (cinnamon 6.6.9-1)
+DM: enabled lightdm
+Kernel: 6.1.75-rkr3
+Usuario: uid=1000(cyberdeck) gid=1000(cyberdeck) groups=1000(cyberdeck),90(network),986(video),988(storage),995(audio),998(wheel),1001(plugdev)
+Shell: /bin/bash

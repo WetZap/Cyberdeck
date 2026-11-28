@@ -1,0 +1,81 @@
+
+== Sistema ==
+Linux 6.1.75-rkr3 aarch64
+BredOS
+up 12 minutes
+
+== Memoria ==
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       1.1Gi       2.1Gi        44Mi       963Mi       2.8Gi
+Swap:          3.8Gi          0B       3.8Gi
+
+== Almacenamiento ==
+NAME         SIZE TYPE FSTYPE MOUNTPOINTS
+mmcblk1     59.5G disk        
+|-mmcblk1p1  489M part vfat   /boot
+`-mmcblk1p2   59G part btrfs  /var/cache/pacman/pkg
+                              /var/log
+                              /home
+                              /.snapshots
+                              /
+zram0        3.8G disk swap   [SWAP]
+nvme0n1      1.8T disk        
+|-nvme0n1p1  250G part ext4   
+`-nvme0n1p2  1.6T part ext4   /data
+Raíz montada desde: /dev/mmcblk1p2[/@]
+PENDIENTE: raíz en microSD (F1)
+Entradas de fstab sin 'nofail' (excepto / y swap):
+  UUID=ee5e96cb-9cae-42e8-a652-42eaef2f52ee /.snapshots           btrfs rw,relatime,ssd,discard=async,compress=zstd,space_cache=v2,subvol=/@.snapshots 0 0
+  UUID=ee5e96cb-9cae-42e8-a652-42eaef2f52ee /home                 btrfs rw,relatime,ssd,discard=async,compress=zstd,space_cache=v2,subvol=/@home 0 0
+  UUID=ee5e96cb-9cae-42e8-a652-42eaef2f52ee /var/cache/pacman/pkg btrfs rw,relatime,ssd,discard=async,space_cache=v2,subvol=/@pkg 0 0
+  UUID=ee5e96cb-9cae-42e8-a652-42eaef2f52ee /var/log              btrfs rw,relatime,ssd,discard=async,compress=zstd,space_cache=v2,subvol=/@log 0 0
+  UUID=773D-0F6F                            /boot                 vfat   rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro 0 2
+  UUID=10b421b6-774d-495f-afb5-a9569d0a8e9e /home ext4 defaults,noatime 0 2
+  UUID=117228f1-2218-40db-9a2c-955eb7e85c57 /data ext4 defaults,noatime 0 2
+
+== Temperaturas ==
+soc-thermal                   43.5 °C
+bigcore0-thermal              43.5 °C
+bigcore1-thermal              43.5 °C
+littlecore-thermal            43.5 °C
+center-thermal                42.5 °C
+gpu-thermal                   42.5 °C
+npu-thermal                   42.5 °C
+
+== USB ==
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 003 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 003 Device 002: ID 1a40:0101 Terminus Technology Inc. Hub
+Bus 003 Device 003: ID 040a:2814 Kodak Co. USB Composite Device
+Bus 003 Device 005: ID 22d9:276a OPPO Electronics Corp. SM4350-MTP _SN:[redactado]
+Bus 004 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub
+Bus 005 Device 001: ID 1d6b:0001 Linux Foundation 1.1 root hub
+Bus 006 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+
+== RTL-SDR ==
+rtl-sdr: instalado
+Dongle RTL-SDR no detectado en USB
+OK: módulo DVB no cargado
+sdrpp: instalado
+rtl_433: no instalado
+readsb: no instalado
+dump1090: no instalado
+
+== WiFi (soporte de modo monitor) ==
+phy0  driver=brcmfmac  sin monitor
+
+== Herramientas de pentest ==
+aircrack-ng: instalado
+hcxdumptool: instalado
+bettercap: instalado
+nmap: instalado
+tshark: instalado
+nfc-list: no instalado
+Repo BlackArch: configurado
+
+== Conocimiento offline (F6) ==
+docker: no instalado
+kiwix-serve: no instalado
+
+Fin del diagnóstico: 2026-11-28 21:10:19

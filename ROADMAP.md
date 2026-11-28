@@ -10,18 +10,19 @@ Cada fase tiene criterios de "hecho" que se pueden comprobar. Una fase solo se c
 
 - [ ] Repo creado y subido a GitHub (público)
 - [ ] Inventario físico: todas las filas de `inventario/inventario.csv` con `verificado=si` o eliminadas
-- [ ] Revisar el Proyecto de Claude antiguo y pasar aquí cualquier avance posterior a septiembre de 2026
-- [ ] `scripts/estado-deck.sh` ejecutado en el deck y la salida pegada en la bitácora
+- [x] Revisar el Proyecto de Claude antiguo y pasar aquí cualquier avance posterior a septiembre de 2026 → reconstruido desde el historial de bash del deck (bitácora del 2026-11-28; la última actividad es del 8 ago)
+- [x] `scripts/estado-deck.sh` ejecutado en el deck y la salida pegada en la bitácora (`bitacora/estado-2026-11-28.txt`)
 - [ ] Revisar y ajustar `docs/objetivo.md`
 
 **Hecho cuando**: el inventario está verificado y el estado del deck está medido, no recordado.
 
 ## F1 — Sistema estable en NVMe
 
-Último estado conocido (sep 2026): BredOS arranca desde la microSD y la migración de la raíz al NVMe está pendiente.
+Estado medido (2026-11-28): la raíz está en la microSD, el `fstab` está roto (`/home` duplicado y `/data` sin `nofail`) y el NVMe tiene `/data` montado. Decisión: reinstalar BredOS limpio con la raíz en el NVMe (ADR-006).
 
-- [ ] Backup de la microSD que funciona (imagen con `dd` y SHA256)
-- [ ] Migrar la raíz al NVMe, con la microSD solo como bootloader si hace falta
+- [ ] Backup: configs y lista de paquetes en `config/antes-de-reinstalar/`, home copiado al ThinkPad, imagen de la microSD con `dd` y SHA256
+- [ ] Reinstalar BredOS (imagen con SHA256 comprobado) documentando cada paso en `docs/reinstalacion.md`
+- [ ] Migrar la raíz al NVMe, con la microSD solo como bootloader (no se ve SPI flash)
 - [ ] `fstab` con `nofail` y timeouts, versionado en `config/`
 
 **Hecho cuando**: `findmnt -no SOURCE /` devuelve `/dev/nvme…` y el deck arranca 5 veces seguidas sin emergency mode.
@@ -37,9 +38,9 @@ Cada fase tiene criterios de "hecho" que se pueden comprobar. Una fase solo se c
 
 ## F3 — SDR de punta a punta (CU3)
 
-Último estado conocido: `rtl-sdr` instalado, módulo DVB en blacklist, `rtl_test` correcto y SDR++ a medio compilar.
+Último estado conocido (ago 2026, antes de reinstalar): `rtl-sdr` instalado, módulo DVB en blacklist, `rtl_test` correcto y SDR++ compilado e instalado. Tras reinstalar hay que rehacerlo.
 
-- [ ] Terminar la compilación de SDR++ (`-DOPT_BUILD_AUDIO_SOURCE=OFF` y las fuentes que no se usan en OFF)
+- [ ] SDR++: paquete `sdrpp` de BlackArch, o compilarlo con los flags de `docs/aprendizajes.md`
 - [ ] Instalar `rtl_433` y `readsb` o `dump1090`
 - [ ] Regla udev por grupo, versionada en `config/udev/`
 
@@ -47,7 +48,7 @@ Cada fase tiene criterios de "hecho" que se pueden comprobar. Una fase solo se c
 
 ## F4 — WiFi para pentest (CU1, CU2)
 
-- [ ] Elegir y comprar un adaptador con modo monitor (MT7612U > RTL8812AU > AR9271; con soporte en el kernel 6.1 vendor) → ADR
+- [ ] Probar los adaptadores en mano: TL-WN823N (RTL8192EU, `rtl8xxxu`) y Archer T3U Plus (RTL8812BU, `rtw88_8822bu`/`88x2bu`). Ambos drivers están en el kernel 6.1 vendor. Solo si ninguno inyecta, comprar un MT7612U → ADR
 - [ ] Instalar aircrack-ng, hcxdumptool/hcxtools, bettercap, nmap y wireshark-cli
 
 **Hecho cuando**: `aireplay-ng --test` sale bien y el handshake de mi propia red queda capturado.
