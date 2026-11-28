@@ -1,6 +1,6 @@
 # Roadmap
 
-**Fase activa: F1**
+**Fase activa: F2** (F1 cerrada el 2026-11-29)
 
 Cada fase tiene criterios de "hecho" que se pueden comprobar. Una fase solo se cierra cuando todos están marcados y la comprobación está anotada en la bitácora.
 
@@ -23,10 +23,11 @@ Estado medido (2026-11-28): la raíz está en la microSD, el `fstab` está roto 
 - [x] Backup: configs y lista de paquetes en `config/antes-de-reinstalar/`, home copiado al ThinkPad, imagen de la microSD con `dd` y SHA256 (2026-11-28, ver `docs/reinstalacion.md`)
 - [x] Reinstalar BredOS (imagen con SHA256 comprobado) documentando cada paso en `docs/reinstalacion.md`
 - [x] Migrar la raíz al NVMe, con la microSD solo como bootloader (no se ve SPI flash). Arranca el 2026-11-29
-- [ ] Subvolumen `@data` montado en `/data`
-- [ ] WiFi estable: `iwd` se cae (ver `docs/aprendizajes.md`)
-- [ ] Snapshots de btrfs y primera actualización completa
-- [ ] `fstab` con `nofail` y timeouts, versionado en `config/`
+- [x] Subvolumen `@data` montado en `/data`
+- [x] WiFi estable: se queda `iwd` (`wpa_supplicant` no autentica con el AP6256); la red PLUS queda sin autoconectar
+- [x] Snapshot manual del sistema limpio y primera actualización completa (545 paquetes)
+- [x] 5 arranques seguidos limpios (2026-11-29): raíz en el NVMe, `/data` montado, 0 servicios fallidos, sin emergency mode
+- [x] `fstab` versionado en `config/etc/fstab`. No hace falta `nofail`: `/data` es un subvolumen del mismo btrfs que la raíz
 
 **Hecho cuando**: `findmnt -no SOURCE /` devuelve `/dev/nvme…` y el deck arranca 5 veces seguidas sin emergency mode.
 
@@ -40,6 +41,8 @@ Estado medido (2026-11-28): la raíz está en la microSD, el `fstab` está roto 
 **Hecho cuando**: enciende y apaga desde el panel, aguanta los 30 min de stress sin reinicios y la autonomía en reposo y en carga queda medida y anotada.
 
 ## F3 — SDR de punta a punta (CU3)
+
+- [ ] Antes de instalar software: snapper + snap-pac sobre el `@.snapshots` existente, y revisar los `.pacnew` (sin tocar `passwd`/`group`/`shadow`)
 
 Último estado conocido (ago 2026, antes de reinstalar): `rtl-sdr` instalado, módulo DVB en blacklist, `rtl_test` correcto y SDR++ compilado e instalado. Tras reinstalar hay que rehacerlo.
 

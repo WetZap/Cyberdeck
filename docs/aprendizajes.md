@@ -25,6 +25,11 @@ Problemas que ya costaron tiempo. Antes de tocar el arranque, el flasheo o los p
 - **Entradas duplicadas para el mismo punto de montaje**: systemd monta la primera e ignora el resto **sin dar error**. En julio, `/home` quedó en la microSD aunque ya se había copiado al NVMe. Comprueba siempre con `findmnt /home` (o el punto que sea) que el origen es el esperado.
 - Usa `findmnt --verify` antes de reiniciar tras editar `fstab`.
 
+## sudo
+
+- En BredOS, `/etc/sudoers` tiene `%wheel ALL=(ALL:ALL) ALL` **después** de `@includedir /etc/sudoers.d`, y en sudoers gana la última regla que coincide. Una regla `NOPASSWD` puesta en `sudoers.d` queda anulada para los usuarios de `wheel`.
+- `/etc/sudoers` no termina en salto de línea: si se le añade algo con `tee -a`, hay que meter antes un `\n`. Valida siempre una copia con `visudo -cf` antes de instalarla.
+
 ## Paquetes y herramientas
 
 - Mirror aarch64 de BlackArch incompleto: comprueba con `pacman -Sl blackarch | wc -l` y `pacman -Si <paquete>`, y compila si no está.
@@ -42,6 +47,7 @@ Problemas que ya costaron tiempo. Antes de tocar el arranque, el flasheo o los p
 
 ## WiFi
 
+- **`wpa_supplicant` no sirve con el AP6256 (`brcmfmac`)**: se asocia, pero `Authentication … timed out` a los 10 s. Probado el 2026-11-29 con marcha atrás automática (script lanzado con `systemd-run`, que vuelve a `iwd` si no hay ping al router en 45 s). Se queda `iwd`.
 - **`iwd` se cae con SIGSEGV** en BredOS (con `brcmfmac`/AP6256) cada vez que falla al conectar con una red, por ejemplo `DIGIFIBRA-PLUS-UAHk` con `connect-failed, status: 16`. Luego se reinicia y entra en otra red guardada. Hay varios coredumps el 2026-11-28/29. Solución prevista: `wifi.backend=wpa_supplicant` en NetworkManager, o quitar la red que falla.
 
 - El AP6256 integrado (Broadcom) **no hace modo monitor ni inyección**, aunque `iw` liste "monitor". Hace falta un adaptador USB.

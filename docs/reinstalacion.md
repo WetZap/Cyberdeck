@@ -88,7 +88,14 @@ sudo dd if=/dev/sda bs=512 skip=64 count=30656 status=none | sha256sum
 
 - [x] Comprobar con `findmnt -no SOURCE /` → `/dev/nvme0n1p2`.
 - [x] Ampliar la partición 2 y el btrfs a todo el disco: lo hizo sola la imagen.
-- Crear el subvolumen `@data` y montarlo en `/data` (con `nofail`).
+- [x] Crear el subvolumen `@data` y montarlo en `/data`. No lleva `nofail`: está en el mismo btrfs que la raíz, así que si falta el NVMe falta todo.
+  ```bash
+  sudo mount -o subvolid=5 /dev/nvme0n1p2 /mnt/btrfs-top
+  sudo btrfs subvolume create /mnt/btrfs-top/@data
+  sudo umount /mnt/btrfs-top
+  # fstab: UUID=… /data btrfs rw,relatime,ssd,discard=async,compress=zstd,space_cache=v2,subvol=/@data 0 0
+  ```
+- [x] Snapshots de solo lectura del sistema recién instalado, antes de actualizar: `@-limpio-2026-11-29` y `@home-limpio-2026-11-29` en la raíz del btrfs (subvolid 5), fuera de `/.snapshots`.
 - `fstab` revisado con `findmnt --verify` y versionado en `config/etc/fstab`.
 - 5 arranques seguidos sin emergency mode (criterio de F1).
 
@@ -96,7 +103,14 @@ sudo dd if=/dev/sda bs=512 skip=64 count=30656 status=none | sha256sum
 
 - Usuario, hostname `cyberdeck`, `es_ES.UTF-8`, teclado `es`, `Europe/Madrid` (ver `config/antes-de-reinstalar/sistema.txt`).
 - sshd y la clave del ThinkPad.
-- Snapshots de btrfs antes de la primera actualización grande.
+- Snapshots automáticos (snapper + snap-pac): pendiente. Montar snapper encima de un `@.snapshots` que ya existe requiere un paso extra.
+- [x] Primera actualización (2026-11-29): 545 paquetes. El kernel no cambia (`6.1.75-rkr3`). Hace falta `--ask=4` para aceptar que `geocode-glib` sustituya a `geocode-glib-common`. Lanzada con `systemd-run` para que siga aunque se caiga el SSH:
+  ```bash
+  sudo systemd-run --unit=actualizacion --property=StandardOutput=file:/root/actualizacion.log \
+    bash -c "pacman -Sy --noconfirm --needed archlinux-keyring bredos-keyring && pacman -Su --noconfirm --ask=4"
+  ```
+- `.pacnew` pendientes de revisar a mano. **No sustituir nunca `passwd`, `group`, `shadow` ni `gshadow`**: borrarían los usuarios.
+- WiFi: se queda `iwd`. Con `wpa_supplicant` el AP6256 se asocia, pero la autenticación caduca (ver `docs/aprendizajes.md`). La red `DIGIFIBRA-PLUS-UAHk` queda con `autoconnect=no` y `DIGIFIBRA-UAHk` con prioridad 10.
 - Paquetes: **solo** los de los casos de uso, a partir de `config/antes-de-reinstalar/paquetes-explicitos.txt` filtrado.
 
 ## Recuperación
