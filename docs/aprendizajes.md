@@ -10,6 +10,8 @@ Problemas que ya costaron tiempo. Antes de tocar el arranque, el flasheo o los p
 - **microSD A2** para usarla como raíz: SanDisk Extreme de 64 GB (A2) mejor que la serie Endurance (sin A2) o la Extreme de 32 GB (solo A1).
 - Herramientas: `dd` en Linux; balenaEtcher en Windows, que acepta `.xz` y verifica solo. `f3probe` para comprobar la capacidad real del NVMe y H2testw para detectar microSD falsificadas.
 
+- **Las imágenes de BredOS traen UUID fijos** (vfat `773D-0F6F` y btrfs `ee5e96cb-…`). Dos dispositivos flasheados con imágenes de BredOS quedan con los mismos UUID y PARTUUID. No arranques nunca con dos sistemas BredOS conectados a la vez: o se borra uno, o se le cambian los UUID (`btrfstune -u`, `fatlabel -i`, `sgdisk -G`).
+
 ## Incidente: emergency mode al cerrar la caja
 
 - **Síntoma**: al meter la placa en la caja, systemd entraba en emergency mode porque no encontraba la partición del NVMe por UUID.
@@ -39,5 +41,7 @@ Problemas que ya costaron tiempo. Antes de tocar el arranque, el flasheo o los p
 - No muevas los datos de un paquete a `/data` con un symlink (se hizo con `/usr/share/seclists`): `/usr` pasa a depender del NVMe y `pacman` se queja al actualizar. Mejor clonar las wordlists directamente en `/data`.
 
 ## WiFi
+
+- **`iwd` se cae con SIGSEGV** en BredOS (con `brcmfmac`/AP6256) cada vez que falla al conectar con una red, por ejemplo `DIGIFIBRA-PLUS-UAHk` con `connect-failed, status: 16`. Luego se reinicia y entra en otra red guardada. Hay varios coredumps el 2026-11-28/29. Solución prevista: `wifi.backend=wpa_supplicant` en NetworkManager, o quitar la red que falla.
 
 - El AP6256 integrado (Broadcom) **no hace modo monitor ni inyección**, aunque `iw` liste "monitor". Hace falta un adaptador USB.

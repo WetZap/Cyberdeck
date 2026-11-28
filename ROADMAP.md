@@ -21,8 +21,11 @@ Cada fase tiene criterios de "hecho" que se pueden comprobar. Una fase solo se c
 Estado medido (2026-11-28): la raíz está en la microSD, el `fstab` está roto (`/home` duplicado y `/data` sin `nofail`) y el NVMe tiene `/data` montado. Decisión: reinstalar BredOS limpio con la raíz en el NVMe (ADR-006).
 
 - [x] Backup: configs y lista de paquetes en `config/antes-de-reinstalar/`, home copiado al ThinkPad, imagen de la microSD con `dd` y SHA256 (2026-11-28, ver `docs/reinstalacion.md`)
-- [ ] Reinstalar BredOS (imagen con SHA256 comprobado) documentando cada paso en `docs/reinstalacion.md`
-- [ ] Migrar la raíz al NVMe, con la microSD solo como bootloader (no se ve SPI flash)
+- [x] Reinstalar BredOS (imagen con SHA256 comprobado) documentando cada paso en `docs/reinstalacion.md`
+- [x] Migrar la raíz al NVMe, con la microSD solo como bootloader (no se ve SPI flash). Arranca el 2026-11-29
+- [ ] Subvolumen `@data` montado en `/data`
+- [ ] WiFi estable: `iwd` se cae (ver `docs/aprendizajes.md`)
+- [ ] Snapshots de btrfs y primera actualización completa
 - [ ] `fstab` con `nofail` y timeouts, versionado en `config/`
 
 **Hecho cuando**: `findmnt -no SOURCE /` devuelve `/dev/nvme…` y el deck arranca 5 veces seguidas sin emergency mode.
