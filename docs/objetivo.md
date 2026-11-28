@@ -17,7 +17,7 @@ Un equipo portátil, casero y autónomo con batería para practicar **pentest**,
 
 ## Requisitos no funcionales
 
-- **Portátil**: todo dentro de la caja metálica, sin cables sueltos por fuera salvo antenas.
+- **Portátil**: todo dentro de la caja de plástico, sin cables sueltos por fuera salvo antenas.
 - **Autónomo**: alimentado con el power bank y encendido y apagado desde un interruptor de panel.
 - **Reproducible**: configs y scripts en este repo, de forma que reinstalar desde cero sea seguir pasos documentados.
 - **Económico**: se reutiliza lo que ya hay. Cada compra nueva se justifica contra un caso de uso.

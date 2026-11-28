@@ -1,6 +1,6 @@
 # Cyberdeck WetZap
 
-Cyberdeck casero y portátil dentro de una caja de herramientas metálica, para **pentest**, **SDR** y **conocimiento offline**.
+Cyberdeck casero y portátil dentro de una caja de herramientas de plástico, para **pentest**, **SDR** y **conocimiento offline**.
 
 > Estado: en construcción. Fase actual en [ROADMAP.md](ROADMAP.md).
 
@@ -11,10 +11,10 @@ Cyberdeck casero y portátil dentro de una caja de herramientas metálica, para 
 | Cómputo | Orange Pi 5 Pro (RK3588S, 4 GB) |
 | Almacenamiento | NVMe de 2 TB + microSD de arranque |
 | Energía | Power bank USB-C PD de 45 W → Geekworm Pi5-5V5APD |
-| Pantalla | Elecrow SH080, 8" a 1280×800 |
+| Pantalla | Táctil de 7" a 1280×800 (HDMI + USB-C) |
 | RF | RTL-SDR (RTL2832U) |
-| WiFi pentest | Adaptador USB con modo monitor (pendiente) |
-| RFID/NFC | PN532 + lector de 125 kHz |
+| WiFi pentest | TL-WN823N (RTL8192EU) y Archer T3U Plus (RTL8812BU), por probar en F4 |
+| RFID/NFC | PN532 + lector de 125 kHz (por comprar) |
 
 Inventario completo: [inventario/inventario.csv](inventario/inventario.csv)
 

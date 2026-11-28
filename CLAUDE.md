@@ -4,7 +4,7 @@ Contexto para Claude Code. Léelo entero al empezar cada sesión.
 
 ## Qué es este proyecto
 
-Cyberdeck casero y portátil dentro de una caja de herramientas metálica, para:
+Cyberdeck casero y portátil dentro de una caja de herramientas de plástico, para:
 
 1. **Pentest** (WiFi, red, RFID/NFC) sobre equipos y redes propios o autorizados.
 2. **SDR** (recepción: FM, ADS-B, 433 MHz, análisis de espectro).
@@ -19,7 +19,7 @@ Fuera de alcance: IA local, hacer de host del asistente Jarvis, servidor 24/7 y 
 - Orange Pi 5 Pro, RK3588S, **4 GB RAM**
 - NVMe de 2 TB (M.2 2280, PCIe 2.0 x1) y microSD para el arranque
 - Power bank JUOVI 20000 mAh 45 W → Geekworm Pi5-5V5APD (PD → 5 V/5 A)
-- Pantalla Elecrow SH080 de 8" a 1280×800
+- Pantalla táctil de 7" a 1280×800 (HDMI + USB-C, con altavoces)
 - RTL-SDR (RTL2832U)
 - WiFi integrado AP6256: **no sirve para monitor ni inyección**, hace falta un adaptador USB
 

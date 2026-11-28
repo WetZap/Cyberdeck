@@ -8,8 +8,8 @@ Cada fase tiene criterios de "hecho" que se pueden comprobar. Una fase solo se c
 
 ## F0 — Base del repo e inventario real
 
-- [ ] Repo creado y subido a GitHub (público)
-- [ ] Inventario físico: todas las filas de `inventario/inventario.csv` con `verificado=si` o eliminadas
+- [x] Repo creado y subido a GitHub (público; comprobado el 2026-11-28)
+- [x] Inventario físico: todas las filas de `inventario/inventario.csv` con `verificado=si` o eliminadas (2026-11-28: lo que existe está verificado; el resto queda `por_comprar` para F5 o `descartado`)
 - [x] Revisar el Proyecto de Claude antiguo y pasar aquí cualquier avance posterior a septiembre de 2026 → reconstruido desde el historial de bash del deck (bitácora del 2026-11-28; la última actividad es del 8 ago)
 - [x] `scripts/estado-deck.sh` ejecutado en el deck y la salida pegada en la bitácora (`bitacora/estado-2026-11-28.txt`)
 - [ ] Revisar y ajustar `docs/objetivo.md`
@@ -20,7 +20,7 @@ Cada fase tiene criterios de "hecho" que se pueden comprobar. Una fase solo se c
 
 Estado medido (2026-11-28): la raíz está en la microSD, el `fstab` está roto (`/home` duplicado y `/data` sin `nofail`) y el NVMe tiene `/data` montado. Decisión: reinstalar BredOS limpio con la raíz en el NVMe (ADR-006).
 
-- [ ] Backup: configs y lista de paquetes en `config/antes-de-reinstalar/`, home copiado al ThinkPad, imagen de la microSD con `dd` y SHA256
+- [x] Backup: configs y lista de paquetes en `config/antes-de-reinstalar/`, home copiado al ThinkPad, imagen de la microSD con `dd` y SHA256 (2026-11-28, ver `docs/reinstalacion.md`)
 - [ ] Reinstalar BredOS (imagen con SHA256 comprobado) documentando cada paso en `docs/reinstalacion.md`
 - [ ] Migrar la raíz al NVMe, con la microSD solo como bootloader (no se ve SPI flash)
 - [ ] `fstab` con `nofail` y timeouts, versionado en `config/`
