@@ -85,6 +85,8 @@ Project N.O.M.A.D. está pensado para Debian/Ubuntu y gestiona sus servicios con
 ## F7 — Integración física (CU6)
 
 - [ ] Anclar el ventilador de forma definitiva y distribuir los componentes en la caja
+- [ ] Ventilador controlado por temperatura: overlay que activa PWM1 para la toma `FAN` (ver `docs/hardware/refrigeracion.md`)
+- [ ] Flujo de aire de la caja: entrada y salida, y repetir la prueba de carga con la caja cerrada
 - [ ] Fijar el NVMe contra vibraciones (fue la causa del incidente de arranque)
 - [ ] Gestión de cables y pasamuros para las antenas
 

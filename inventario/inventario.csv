@@ -6,7 +6,7 @@ CD-004,energia,Power bank,JUOVI 20000 mAh 45 W,1,instalado,si,CU6,caja,,https://
 CD-005,energia,Conversor PD a 5V,Geekworm Pi5-5V5APD,1,instalado,si,CU6,caja,,https://es.aliexpress.com/item/1005008730271291.html?spm=a2g0o.order_list.order_list_main.60.2f25194dhuLAuU&gatewayAdapt=glo2esp,"Interruptor vía pin EN (ADR-003)"
 CD-006,energia,Pulsador de panel,"Pulsador antivandálico IP66 con LED, 1NO1NC, 4 A",1,en_mano,si,CU6,,,,"Sin uso tras ADR-007 (encendido con el botón del power bank). Variante sin confirmar"
 CD-007,pantalla,Pantalla,"Monitor Portátil Táctil de 7 Pulgadas 1280x800 HD IPS, HDMI Tipo C, Altavoces Integrados, Pantalla Externa Pequeña para Laptop, PC, Raspberry Pi-7HD1280X800T",1,en_mano,si,todos,,,https://es.aliexpress.com/item/1005012082803075.html?spm=a2g0o.order_list.order_list_main.55.2f25194dhuLAuU&gatewayAdapt=glo2esp,
-CD-008,refrigeracion,Ventilador + disipador,Ventilador 5V 30x30x7.5 mm + bloque de cobre,1,instalado,si,todos,caja,,,"Funciona; falta anclaje definitivo (F7)"
+CD-008,refrigeracion,Ventilador + disipador,Ventilador 5V 30x30x7.5 mm + bloque de cobre,1,instalado,si,todos,caja,,,"Baja 20 °C a plena carga (91 → 71 °C, sin recorte; docs/hardware/refrigeracion.md). Provisional a los pines 4/6; falta anclaje (F7)"
 CD-009,computo,RTC,Pila CR1220 + portapilas + pigtail JST-GH 1.25 2 pines,1,en_mano,si,todos,,,,"Comprado, sin soldar (más adelante). Sin RTC el reloj arranca en 24 jul 2026 hasta tener NTP"
 CD-010,conectividad,Hub USB autoalimentado,Upstream USB-A,1,en_mano,si,todos,,,,
 CD-011,herramienta,Cable MaskROM,,1,en_mano,si,,,,,"Recuperación de la placa"

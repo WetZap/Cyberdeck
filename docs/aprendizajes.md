@@ -30,6 +30,13 @@ Problemas que ya costaron tiempo. Antes de tocar el arranque, el flasheo o los p
 - En BredOS, `/etc/sudoers` tiene `%wheel ALL=(ALL:ALL) ALL` **después** de `@includedir /etc/sudoers.d`, y en sudoers gana la última regla que coincide. Una regla `NOPASSWD` puesta en `sudoers.d` queda anulada para los usuarios de `wheel`.
 - `/etc/sudoers` no termina en salto de línea: si se le añade algo con `tee -a`, hay que meter antes un `\n`. Valida siempre una copia con `visudo -cf` antes de instalarla.
 
+## Ventilador (toma `FAN` de la placa)
+
+- **En BredOS (kernel `6.1.75-rkr3`) la toma `FAN` no da corriente.** El device tree tiene un nodo `pwm-fan` correcto (niveles 82/136/170/255, ligado a los puntos activos de 65/72/80 °C), pero apunta a **PWM1 (`pwm@fd8b0010`), que está en `status=disabled`**. El driver se queda en `pwm-fan: deferred probe pending`. Diagnosticado el 2026-11-29 leyendo `/proc/device-tree` (phandle `0x1c1`).
+- `pwmchip0` = `pwm@fd8b0020` (PWM2, libre) y `pwmchip1` = `pwm@febd0020` (retroiluminación, "busy"). Ninguno es el del ventilador.
+- Arreglo previsto: un overlay con `&pwm1 { status = "okay"; };`, cargado en el arranque. Pendiente de comprobar cómo admite overlays el `u-boot-update` de BredOS.
+- Mientras tanto: ventilador directo a 5 V (pines 4 y 6 del conector de 40 pines).
+
 ## Paquetes y herramientas
 
 - Mirror aarch64 de BlackArch incompleto: comprueba con `pacman -Sl blackarch | wc -l` y `pacman -Si <paquete>`, y compila si no está.
