@@ -28,7 +28,7 @@ Fuera de alcance: IA local, hacer de host del asistente Jarvis, servidor 24/7 y 
 
 - BredOS (Arch Linux ARM, aarch64) con kernel vendor 6.1.x y overlay de BlackArch → ver `docs/decisiones/`
 - Gestores: `pacman`, `yay`. Lo que falte en el mirror aarch64 de BlackArch se compila desde el código fuente.
-- Host de trabajo: ThinkPad con EndeavourOS (zsh). Al deck se accede por `ssh deck` (configurar en `~/.ssh/config`).
+- Host de trabajo: ThinkPad con EndeavourOS (zsh). Al deck se accede por `ssh deck`, que apunta a `cyberdeck.local` (mDNS, funciona en cualquier red). `ssh deck-ip` es el respaldo por IP. Las dos usan `HostKeyAlias cyberdeck` en `~/.ssh/config`.
 
 ## Cómo trabajamos (reglas)
 

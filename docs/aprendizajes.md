@@ -25,6 +25,12 @@ Problemas que ya costaron tiempo. Antes de tocar el arranque, el flasheo o los p
 - **Entradas duplicadas para el mismo punto de montaje**: systemd monta la primera e ignora el resto **sin dar error**. En julio, `/home` quedó en la microSD aunque ya se había copiado al NVMe. Comprueba siempre con `findmnt /home` (o el punto que sea) que el origen es el esperado.
 - Usa `findmnt --verify` antes de reiniciar tras editar `fstab`.
 
+## Red y acceso
+
+- **Acceso por nombre (`cyberdeck.local`)** en lugar de reservar una IP, porque el deck irá cambiando de red. El deck ya publica su nombre con avahi. En el ThinkPad, firewalld (zona `public`) bloqueaba las respuestas mDNS: se arregla con `sudo firewall-cmd --permanent --zone=public --add-service=mdns && sudo firewall-cmd --reload`.
+- En `~/.ssh/config`, `HostKeyAlias cyberdeck` hace que la huella del deck no dependa de la IP ni del nombre.
+- Si una red bloquea el multicast (algunas WiFi públicas), usa `ssh deck-ip` o busca la IP en el propio deck con `ip -br a`.
+
 ## sudo
 
 - En BredOS, `/etc/sudoers` tiene `%wheel ALL=(ALL:ALL) ALL` **después** de `@includedir /etc/sudoers.d`, y en sudoers gana la última regla que coincide. Una regla `NOPASSWD` puesta en `sudoers.d` queda anulada para los usuarios de `wheel`.
