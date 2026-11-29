@@ -63,3 +63,4 @@ Fuera de alcance: IA local, hacer de host del asistente Jarvis, servidor 24/7 y 
 | `config/` | Configs del deck versionadas (fstab, udev, modprobe…) |
 | `scripts/` | Scripts de diagnóstico y setup |
 | `bitacora/` | Una entrada por sesión |
+| `.claude/commands/` | `/inicio` y `/cierre` (abre Claude Code desde la carpeta del repo para que aparezcan) |
