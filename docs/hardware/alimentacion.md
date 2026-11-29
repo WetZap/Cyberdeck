@@ -25,13 +25,23 @@ Hay 12 V.
 
 Si no se baja el Geekworm, el power bank sigue dando corriente a la placa apagada.
 
+## Prueba de carga (2026-11-29, fuera de la caja)
+
+30 min de `stress-ng --cpu 8 --hdd 1 --hdd-bytes 1G` + `rtl_test -s 2400000` + pantalla encendida, todo con el power bank (empieza al 95 %):
+
+- **Sin reinicios ni cortes**: el Geekworm y el power bank aguantan la carga máxima.
+- `stress-ng`: 9 procesos correctos y 0 fallos. RTL-SDR: 0 muestras perdidas por millón.
+- **Temperatura**: el núcleo grande sube de 83 °C (min 0–5) a **91,2 °C** (min 20–30). Puntos de disparo del SoC: pasivo a 75 y 85 °C, crítico a 115 °C. Hay puntos activos (65/72/80 °C) para un ventilador PWM, pero **no hay ningún ventilador registrado**.
+- **Recorte por calor**: los núcleos grandes bajan de 2304 a 2208 MHz en 45 de 57 muestras.
+- Datos: `bitacora/medidas/registro-2026-11-29-carga.csv` y `stress-2026-11-29.log`.
+
 ## Pendiente de medir (F2)
 
 | Medida | Cómo | Valor |
 |---|---|---|
 | PDOs del power bank | Etiqueta | Ver tabla de arriba |
 | Consumo en reposo | Medidor USB en la entrada | |
-| Consumo con `stress-ng --cpu 8` + NVMe + SDR | Ídem, 30 min | |
+| Consumo con `stress-ng --cpu 8` + NVMe + SDR | Ídem, 30 min | Sin medidor USB. Estabilidad OK (ver arriba) |
 | Autonomía en reposo | Cronometrar de 100 % a apagado | |
 | Autonomía en uso típico | Ídem, con la pantalla encendida y el SDR recibiendo | |
 

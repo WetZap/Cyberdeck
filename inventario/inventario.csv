@@ -10,7 +10,7 @@ CD-008,refrigeracion,Ventilador + disipador,Ventilador 5V 30x30x7.5 mm + bloque 
 CD-009,computo,RTC,Pila CR1220 + portapilas + pigtail JST-GH 1.25 2 pines,1,en_mano,si,todos,,,,"Comprado, sin soldar (más adelante). Sin RTC el reloj arranca en 24 jul 2026 hasta tener NTP"
 CD-010,conectividad,Hub USB autoalimentado,Upstream USB-A,1,en_mano,si,todos,,,,
 CD-011,herramienta,Cable MaskROM,,1,en_mano,si,,,,,"Recuperación de la placa"
-CD-012,rf,Receptor SDR,RTL-SDR RTL2832U,1,en_mano,si,CU3,,,,"rtl_test correcto (ago 2026); no conectado en la prueba del 2026-11-28"
+CD-012,rf,Receptor SDR,RTL-SDR Blog V4 (RTL2832U + R828D),1,en_mano,si,CU3,,,,"rtl_test correcto por SSH sin sudo (2026-11-29, regla udev plugdev)"
 CD-013,wifi,Adaptador WiFi monitor mode 1,TL-WN823N,1,en_mano,si,CU1,,,,"Chip RTL8192EU. Driver rtl8xxxu en el kernel 6.1.75-rkr3. Monitor/inyección por probar en F4"
 CD-014,carcasa,Caja de herramientas plastico,,1,en_mano,si,CU6,,,,"De plástico: no apantalla las antenas"
 CD-015,rfid,Lector NFC 13.56 MHz,PN532,1,por_comprar,no,CU4,,,,"Comprar en F5 (CU4). El pedido de Oopbuy no llegó o no consta"
