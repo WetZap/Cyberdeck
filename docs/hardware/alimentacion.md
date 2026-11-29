@@ -9,11 +9,20 @@ JUOVI 20000 mAh 45 W ──USB-C PD──▶ Geekworm Pi5-5V5APD ──5 V / 5 A
                                              (F2, ADR-003)               └─ pantalla 7" táctil
 ```
 
+## Perfiles del power bank (etiqueta del JUOVI, 2026-11-29)
+
+| Puerto | Salida |
+| --- | --- |
+| USB-C 1 / 2 | 5 V / 9 V 3 A, 12 V 3 A, 15 V 3 A, 20 V 2,25 A, PPS 3,3–11 V 4 A |
+| USB-A | 5 V / 9 V 3 A, 10 V 2,5 A, 12 V 2,5 A |
+
+Hay 12 V. Encendido y apagado: ver ADR-007.
+
 ## Pendiente de medir (F2)
 
 | Medida | Cómo | Valor |
 |---|---|---|
-| PDOs del power bank | Medidor USB-C PD (o probar triggers de 9/12/15/20 V) | |
+| PDOs del power bank | Etiqueta | Ver tabla de arriba |
 | Consumo en reposo | Medidor USB en la entrada | |
 | Consumo con `stress-ng --cpu 8` + NVMe + SDR | Ídem, 30 min | |
 | Autonomía en reposo | Cronometrar de 100 % a apagado | |
@@ -23,7 +32,7 @@ JUOVI 20000 mAh 45 W ──USB-C PD──▶ Geekworm Pi5-5V5APD ──5 V / 5 A
 
 - **Síntoma**: tras apagar con el interruptor del Geekworm, volver a encenderlo no hace nada. Funciona otra vez al pulsar el botón del power bank o al desenchufar y volver a enchufar el USB-C.
 - **Causa probable**: el power bank corta su salida cuando la carga baja de cierto umbral (apagado por bajo consumo). Con el Geekworm desactivado casi no hay consumo, así que la batería se apaga sola. Con un cargador de pared no pasa. El Geekworm no falla.
-- **Por confirmar**: si los LED del power bank se apagan unos segundos después de cortar el Geekworm, y si el JUOVI tiene un modo de baja corriente (en muchos modelos se activa con doble pulsación).
+- **Confirmado el 2026-11-29**: los LED del power bank se apagan casi al instante al cortar el Geekworm.
 - **Consecuencia para ADR-003**: el pulsador en el pin EN no puede despertar la batería. Se revisa en F2.
 
 ## Notas

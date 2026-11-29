@@ -33,12 +33,12 @@ Estado medido (2026-11-28): la raíz está en la microSD, el `fstab` está roto 
 
 ## F2 — Energía e interruptor
 
-- [ ] Comprobar qué perfiles PDO da el power bank (¿ofrece 12 V?) → ADR si hay que cambiar el camino de entrada
-- [ ] Concretar el pulsador: ¿enclavable o momentáneo?, tensión del LED y corriente de los contactos
-- [ ] Cablear el interruptor al pin EN del Geekworm (ver ADR-003)
+- [x] Comprobar qué perfiles PDO da el power bank: sí da 12 V 3 A (etiqueta, 2026-11-29)
+- [x] ~~Pulsador en el pin EN~~ → sustituido por ADR-007: se enciende con el botón del power bank y se apaga con `poweroff`
+- [ ] Prueba de ADR-007: arranque con el botón del power bank y corte automático tras `poweroff` (con y sin pantalla)
 - [ ] Prueba de carga: `stress-ng` durante 30 min con NVMe y SDR conectados
 
-**Hecho cuando**: enciende y apaga desde el panel, aguanta los 30 min de stress sin reinicios y la autonomía en reposo y en carga queda medida y anotada.
+**Hecho cuando**: enciende con el botón del power bank, se apaga con `poweroff` sin gastar batería en reposo, aguanta los 30 min de stress sin reinicios y la autonomía en reposo y en carga queda medida y anotada.
 
 ## F3 — SDR de punta a punta (CU3)
 
