@@ -35,10 +35,10 @@ Estado medido (2026-11-28): la raíz está en la microSD, el `fstab` está roto 
 
 - [x] Comprobar qué perfiles PDO da el power bank: sí da 12 V 3 A (etiqueta, 2026-11-29)
 - [x] ~~Pulsador en el pin EN~~ → sustituido por ADR-007: se enciende con el botón del power bank y se apaga con `poweroff`
-- [ ] Prueba de ADR-007: arranque con el botón del power bank y corte automático tras `poweroff` (con y sin pantalla)
+- [x] Prueba de ADR-007 (2026-11-29): arranca con el botón del power bank; tras `poweroff` hay que pasar el Geekworm a OFF para que el power bank se corte
 - [ ] Prueba de carga: `stress-ng` durante 30 min con NVMe y SDR conectados
 
-**Hecho cuando**: enciende con el botón del power bank, se apaga con `poweroff` sin gastar batería en reposo, aguanta los 30 min de stress sin reinicios y la autonomía en reposo y en carga queda medida y anotada.
+**Hecho cuando**: enciende con el botón del power bank, se apaga con `poweroff` + Geekworm en OFF sin gastar batería en reposo, aguanta los 30 min de stress sin reinicios y la autonomía en reposo y en carga queda medida y anotada.
 
 ## F3 — SDR de punta a punta (CU3)
 

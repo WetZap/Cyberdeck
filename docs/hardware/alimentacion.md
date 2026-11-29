@@ -16,7 +16,14 @@ JUOVI 20000 mAh 45 W ──USB-C PD──▶ Geekworm Pi5-5V5APD ──5 V / 5 A
 | USB-C 1 / 2 | 5 V / 9 V 3 A, 12 V 3 A, 15 V 3 A, 20 V 2,25 A, PPS 3,3–11 V 4 A |
 | USB-A | 5 V / 9 V 3 A, 10 V 2,5 A, 12 V 2,5 A |
 
-Hay 12 V. Encendido y apagado: ver ADR-007.
+Hay 12 V.
+
+## Encender y apagar (ADR-007)
+
+1. **Encender**: interruptor del Geekworm en ON y luego botón del power bank.
+2. **Apagar**: `sudo poweroff`. Cuando se apaguen los LED de la placa y de la pantalla, interruptor del Geekworm en **OFF**: el power bank se corta solo.
+
+Si no se baja el Geekworm, el power bank sigue dando corriente a la placa apagada.
 
 ## Pendiente de medir (F2)
 

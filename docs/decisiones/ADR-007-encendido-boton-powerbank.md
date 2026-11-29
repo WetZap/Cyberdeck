@@ -1,6 +1,6 @@
 # ADR-007 — Encendido con el botón del power bank, sin pulsador de panel
 
-- **Estado**: propuesta (2026-11-29). Se acepta si pasa la prueba de apagado (abajo).
+- **Estado**: aceptada (2026-11-29), con el procedimiento de apagado corregido tras la prueba.
 - **Sustituye a**: ADR-003 (pulsador en el pin EN del Geekworm).
 
 ## Contexto
@@ -10,19 +10,25 @@
 
 ## Decisión
 
-- **Encender**: botón del power bank. El interruptor del Geekworm se queda siempre en ON.
-- **Apagar**: `poweroff` desde el sistema. Cuando la placa se apaga, el consumo cae y el power bank se corta solo, así que no gasta batería en reposo.
-- El interruptor del Geekworm queda solo como corte de mantenimiento o emergencia.
+- **Encender**: interruptor del Geekworm en ON y, después, botón del power bank.
+- **Apagar**: `poweroff` desde el sistema y, cuando se apaguen los LED de la placa y de la pantalla, interruptor del Geekworm en OFF. El power bank se corta solo al instante.
+- **No se usa el modo de baja corriente del power bank**, a propósito: el corte automático protege la batería si el deck se queda sin carga.
 - El pulsador de panel (CD-006) no se usa. No hay que soldar nada.
 
-## Prueba que lo valida
+## Prueba que lo valida (hecha el 2026-11-29)
 
 1. Con el interruptor del Geekworm en ON, pulsar el botón del power bank → el deck arranca.
 2. `sudo poweroff` → a los pocos segundos de apagarse la placa, los LED del power bank se apagan solos.
 3. Repetir el paso 2 con la pantalla conectada (si la pantalla mantiene consumo en espera, el power bank podría no cortar).
 
+**Resultado**:
+- Paso 1: correcto. Arrancan la placa y la pantalla.
+- Paso 2: **no se corta solo**. Tras `poweroff` se apagan los LED de la placa y de la pantalla, pero el Geekworm sigue encendido: la placa apagada más el Geekworm consumen por encima del umbral del power bank. Al pasar el Geekworm a OFF, el power bank se corta al instante.
+- Con el Geekworm en OFF y el power bank cortado, volver a ON no enciende nada hasta pulsar el botón del power bank (comportamiento esperado).
+
 ## Consecuencias
 
 - (+) Sin soldaduras ni lógica de enclavamiento. Consumo cero en reposo.
 - (−) El botón del power bank tiene que quedar accesible desde fuera de la caja (hueco o varilla). Se resuelve en F7.
-- (−) Si el paso 2 falla (la placa apagada sigue consumiendo por encima del umbral), el power bank no se corta y gasta batería: habría que cortar con el interruptor del Geekworm después de `poweroff`.
+- (−) Ha pasado lo previsto: tras `poweroff` hay que cortar a mano con el interruptor del Geekworm. **Si se olvida, el power bank sigue alimentando la placa apagada** y se descarga poco a poco (consumo sin medir).
+- (−) Tanto el botón del power bank como el interruptor del Geekworm tienen que quedar accesibles desde fuera de la caja (F7).
