@@ -36,6 +36,10 @@ Problemas que ya costaron tiempo. Antes de tocar el arranque, el flasheo o los p
 - En BredOS, `/etc/sudoers` tiene `%wheel ALL=(ALL:ALL) ALL` **después** de `@includedir /etc/sudoers.d`, y en sudoers gana la última regla que coincide. Una regla `NOPASSWD` puesta en `sudoers.d` queda anulada para los usuarios de `wheel`.
 - `/etc/sudoers` no termina en salto de línea: si se le añade algo con `tee -a`, hay que meter antes un `\n`. Valida siempre una copia con `visudo -cf` antes de instalarla.
 
+## USB
+
+- **El RTL-SDR a través del hub USB entra a 12 Mbit/s (full speed) y se desconecta solo varias veces** (2026-11-29, hub Huasheng `214b:7250`, puerto `1-1.3`). Conectado directo a la placa entra a 480 Mbit/s y no se desconecta. Comprueba siempre la velocidad con `lsusb -t`: el RTL-SDR necesita 480M.
+
 ## Ventilador (toma `FAN` de la placa)
 
 - **En BredOS (kernel `6.1.75-rkr3`) la toma `FAN` no da corriente.** El device tree tiene un nodo `pwm-fan` correcto (niveles 82/136/170/255, ligado a los puntos activos de 65/72/80 °C), pero apunta a **PWM1 (`pwm@fd8b0010`), que está en `status=disabled`**. El driver se queda en `pwm-fan: deferred probe pending`. Diagnosticado el 2026-11-29 leyendo `/proc/device-tree` (phandle `0x1c1`).
