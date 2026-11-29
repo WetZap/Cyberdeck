@@ -38,7 +38,7 @@ Problemas que ya costaron tiempo. Antes de tocar el arranque, el flasheo o los p
 
 ## USB
 
-- **El RTL-SDR a través del hub USB entra a 12 Mbit/s (full speed) y se desconecta solo varias veces** (2026-11-29, hub Huasheng `214b:7250`, puerto `1-1.3`). Conectado directo a la placa entra a 480 Mbit/s y no se desconecta. Comprueba siempre la velocidad con `lsusb -t`: el RTL-SDR necesita 480M.
+- **Con un hub USB suelto de repuesto, el RTL-SDR entra a 12 Mbit/s (full speed) y se desconecta solo varias veces** (2026-11-29, hub Huasheng `214b:7250`, puerto `1-1.3`). **No es el hub del deck** (CD-010, el que está pegado en la caja): se usó ese repuesto porque estaba libre. Conectado directo a la placa entra a 480 Mbit/s y no se desconecta. Comprueba siempre la velocidad con `lsusb -t`: el RTL-SDR necesita 480M. El hub CD-010 está pendiente de probar del mismo modo.
 
 ## Ventilador (toma `FAN` de la placa)
 
