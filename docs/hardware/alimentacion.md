@@ -35,6 +35,14 @@ Si no se baja el Geekworm, el power bank sigue dando corriente a la placa apagad
 - **Recorte por calor**: los núcleos grandes bajan de 2304 a 2208 MHz en 45 de 57 muestras.
 - Datos: `bitacora/medidas/registro-2026-11-29-carga.csv` y `stress-2026-11-29.log`.
 
+## Autonomía en uso típico (2026-11-29)
+
+- `scripts/prueba-autonomia.sh uso`: pantalla siempre encendida, 1 núcleo al 30 %, WiFi conectada y RTL-SDR con `rtl_fm`. Power bank al 100 %, deck fuera de la caja y sin ventilador.
+- **5 h 25 min** (13:42 → 19:07). 653 muestras sin huecos, temperatura máx. 50,8 °C y media 48,0 °C. El final es un corte seco, sin apagado ordenado.
+- **El power bank corta con ~20 % en su indicador** (marcaba 22 % unos 5 min antes del corte). A efectos prácticos, ~20 % = agotado.
+- ⚠️ El RTL-SDR (directo a la placa) se desconectó dos veces a las 13:49 y `rtl_fm` se cerró (`async read returned: -1`). Durante casi toda la prueba estuvo conectado pero sin recibir. Con el SDR activo (+1–1,5 W), la autonomía estimada es de ~4,5–5 h (no medido).
+- Datos: `bitacora/medidas/registro-2026-11-29-carga.csv` (arranque `8ed3c1cb`) y `pruebas-autonomia.txt`.
+
 ## Pendiente de medir (F2)
 
 | Medida | Cómo | Valor |
@@ -43,7 +51,7 @@ Si no se baja el Geekworm, el power bank sigue dando corriente a la placa apagad
 | Consumo en reposo | Medidor USB en la entrada | |
 | Consumo con `stress-ng --cpu 8` + NVMe + SDR | Ídem, 30 min | Sin medidor USB. Estabilidad OK (ver arriba) |
 | Autonomía en reposo | Cronometrar de 100 % a apagado | |
-| Autonomía en uso típico | Ídem, con la pantalla encendida y el SDR recibiendo | |
+| Autonomía en uso típico | `prueba-autonomia.sh uso` | **5 h 25 min** (2026-11-29). El SDR solo recibió los primeros 5 min (ver abajo) |
 
 ## Apagado automático del power bank (observado el 2026-11-28)
 

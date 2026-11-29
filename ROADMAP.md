@@ -37,7 +37,8 @@ Estado medido (2026-11-28): la raíz está en la microSD, el `fstab` está roto 
 - [x] ~~Pulsador en el pin EN~~ → sustituido por ADR-007: se enciende con el botón del power bank y se apaga con `poweroff`
 - [x] Prueba de ADR-007 (2026-11-29): arranca con el botón del power bank; tras `poweroff` hay que pasar el Geekworm a OFF para que el power bank se corte
 - [x] Prueba de carga: `stress-ng` durante 30 min con NVMe y SDR conectados (2026-11-29: sin reinicios, 0 muestras SDR perdidas, 91 °C máx. fuera de la caja)
-- [ ] Autonomía en reposo y en uso típico, con el power bank al 100 % (registro en `/data/medidas/registro.csv`) → `scripts/prueba-autonomia.sh reposo|uso` y `scripts/resumen-autonomia.py`
+- [x] Autonomía en uso típico: **5 h 25 min** (2026-11-29; SDR sin recibir casi toda la prueba, ver `docs/hardware/alimentacion.md`)
+- [ ] Autonomía en reposo, con el power bank al 100 % (registro en `/data/medidas/registro.csv`) → `scripts/prueba-autonomia.sh reposo|uso` y `scripts/resumen-autonomia.py`
 
 **Hecho cuando**: enciende con el botón del power bank, se apaga con `poweroff` + Geekworm en OFF sin gastar batería en reposo, aguanta los 30 min de stress sin reinicios y la autonomía en reposo y en carga queda medida y anotada.
 

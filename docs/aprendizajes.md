@@ -38,7 +38,7 @@ Problemas que ya costaron tiempo. Antes de tocar el arranque, el flasheo o los p
 
 ## USB
 
-- **Con un hub USB suelto de repuesto, el RTL-SDR entra a 12 Mbit/s (full speed) y se desconecta solo varias veces** (2026-11-29, hub Huasheng `214b:7250`, puerto `1-1.3`). **No es el hub del deck** (CD-010, el que está pegado en la caja): se usó ese repuesto porque estaba libre. Conectado directo a la placa entra a 480 Mbit/s y no se desconecta. Comprueba siempre la velocidad con `lsusb -t`: el RTL-SDR necesita 480M. El hub CD-010 está pendiente de probar del mismo modo.
+- **Con un hub USB suelto de repuesto, el RTL-SDR entra a 12 Mbit/s (full speed) y se desconecta solo varias veces** (2026-11-29, hub Huasheng `214b:7250`, puerto `1-1.3`). **No es el hub del deck** (CD-010, el que está pegado en la caja): se usó ese repuesto porque estaba libre. Conectado directo a la placa entra a 480 Mbit/s, **pero también se desconectó dos veces** a los 5 minutos de recibir (13:49), y `rtl_fm` se cerró. Sospechoso: el cable o el conector USB-C del propio RTL-SDR Blog V4. Comprueba siempre la velocidad con `lsusb -t`: el RTL-SDR necesita 480M. El hub CD-010 está pendiente de probar del mismo modo.
 
 ## Ventilador (toma `FAN` de la placa)
 
