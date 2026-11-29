@@ -43,7 +43,7 @@ Estado medido (2026-11-28): la raíz está en la microSD, el `fstab` está roto 
 
 ## F3 — SDR de punta a punta (CU3)
 
-- [ ] Antes de instalar software: snapper + snap-pac sobre el `@.snapshots` existente, y revisar los `.pacnew` (sin tocar `passwd`/`group`/`shadow`)
+- [x] Antes de instalar software: snapper + snap-pac sobre el `@.snapshots` existente y `.pacnew` revisados (2026-11-29)
 
 Último estado conocido (ago 2026, antes de reinstalar): `rtl-sdr` instalado, módulo DVB en blacklist, `rtl_test` correcto y SDR++ compilado e instalado. Tras reinstalar hay que rehacerlo.
 

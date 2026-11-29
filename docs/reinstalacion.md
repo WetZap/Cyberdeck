@@ -103,13 +103,24 @@ sudo dd if=/dev/sda bs=512 skip=64 count=30656 status=none | sha256sum
 
 - Usuario, hostname `cyberdeck`, `es_ES.UTF-8`, teclado `es`, `Europe/Madrid` (ver `config/antes-de-reinstalar/sistema.txt`).
 - sshd y la clave del ThinkPad.
-- Snapshots automáticos (snapper + snap-pac): pendiente. Montar snapper encima de un `@.snapshots` que ya existe requiere un paso extra.
+- [x] Snapshots automáticos con snapper + snap-pac (2026-11-29). Como `@.snapshots` ya existe y está montado, se sigue el método de la wiki de Arch:
+  ```bash
+  sudo pacman -S --needed snapper snap-pac
+  sudo umount /.snapshots && sudo rmdir /.snapshots
+  sudo snapper -c root create-config /
+  sudo btrfs subvolume delete /.snapshots     # el que crea snapper dentro de @
+  sudo mkdir /.snapshots && sudo mount /.snapshots && sudo chmod 750 /.snapshots
+  # /etc/snapper/configs/root: TIMELINE_CREATE="no", NUMBER_LIMIT="10", NUMBER_LIMIT_IMPORTANT="5"
+  sudo systemctl enable --now snapper-cleanup.timer
+  ```
+  Configuración versionada en `config/etc/snapper/configs/root`. Snapshot #1 = "base".
+  - **Para volver atrás**: el arranque fija `rootflags=subvol=@`, así que `snapper rollback` **no** sirve. Para deshacer los cambios de una operación de pacman: `sudo snapper -c root undochange PRE..POST`. Para restaurar entero: desde la raíz del btrfs (subvolid 5), renombrar `@` y crear un `@` nuevo con `btrfs subvolume snapshot` del snapshot deseado.
 - [x] Primera actualización (2026-11-29): 545 paquetes. El kernel no cambia (`6.1.75-rkr3`). Hace falta `--ask=4` para aceptar que `geocode-glib` sustituya a `geocode-glib-common`. Lanzada con `systemd-run` para que siga aunque se caiga el SSH:
   ```bash
   sudo systemd-run --unit=actualizacion --property=StandardOutput=file:/root/actualizacion.log \
     bash -c "pacman -Sy --noconfirm --needed archlinux-keyring bredos-keyring && pacman -Su --noconfirm --ask=4"
   ```
-- `.pacnew` pendientes de revisar a mano. **No sustituir nunca `passwd`, `group`, `shadow` ni `gshadow`**: borrarían los usuarios.
+- [x] `.pacnew` revisados (2026-11-29): se conservan los ficheros de BredOS (`pacman.conf` con sus repos, `environment` con `PAN_MESA_DEBUG`, `lightdm.conf`, `avahi`, `makepkg.conf`, `locale.gen`) y se borran los `.pacnew`. Solo se aceptan los dos perfiles de `tpm2-tss`. **No sustituir nunca `passwd`, `group`, `shadow` ni `gshadow`**: borrarían los usuarios.
 - WiFi: se queda `iwd`. Con `wpa_supplicant` el AP6256 se asocia, pero la autenticación caduca (ver `docs/aprendizajes.md`). La red `DIGIFIBRA-PLUS-UAHk` queda con `autoconnect=no` y `DIGIFIBRA-UAHk` con prioridad 10.
 - Paquetes: **solo** los de los casos de uso, a partir de `config/antes-de-reinstalar/paquetes-explicitos.txt` filtrado.
 
